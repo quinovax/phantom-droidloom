@@ -1,6 +1,6 @@
 //! Tests for the simplified schema and its translation into upstream nodes.
 
-use crate::profile::Node;
+use crate::profile::{MouseCameraActivationMode, Node};
 use crate::schema::to_upstream;
 use crate::schema::{JoystickDirections, Point, PointKind, SimpleProfile, SimpleScreen};
 
@@ -86,13 +86,35 @@ fn joystick_carries_all_four_directions() {
 fn look_becomes_mouse_camera() {
     let profile = to_upstream(&sample());
     match &profile.nodes[2] {
-        Node::MouseCamera { anchor, reach, sensitivity, .. } => {
+        Node::MouseCamera {
+            anchor,
+            reach,
+            sensitivity,
+            activation_mode,
+            activation_key,
+            ..
+        } => {
             assert!((anchor.x - 0.83).abs() < 1e-9);
             assert!((reach - 0.16).abs() < 1e-9);
             assert!((sensitivity - 1.2).abs() < 1e-9);
+            // An aim area without a key must not ask for one: upstream
+            // rejects Toggle and WhileHeld without an activation key.
+            assert_eq!(*activation_mode, MouseCameraActivationMode::AlwaysOn);
+            assert!(activation_key.is_none());
         }
         other => panic!("expected a mouse camera node, got {:?}", other),
     }
+}
+
+#[test]
+fn every_translated_profile_passes_upstream_validation() {
+    let profile = to_upstream(&sample());
+    let json = serde_json::to_string(&profile).expect("serialize");
+    let checked: crate::profile::Profile =
+        serde_json::from_str(&json).expect("the upstream profile must round-trip");
+    checked
+        .validate()
+        .expect("the translated profile must pass the upstream validation");
 }
 
 #[test]

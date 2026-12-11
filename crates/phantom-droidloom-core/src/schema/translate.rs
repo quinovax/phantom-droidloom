@@ -69,7 +69,10 @@ pub fn to_upstream(profile: &SimpleProfile) -> Profile {
                 reach: point.r,
                 sensitivity: point.sens.unwrap_or(1.0),
                 curve: Default::default(),
-                activation_mode: MouseCameraActivationMode::Toggle,
+                // AlwaysOn needs no key; Toggle and WhileHeld do. An aim area
+                // that follows the mouse without a key is what the editor
+                // promises, so AlwaysOn is the right default here.
+                activation_mode: MouseCameraActivationMode::AlwaysOn,
                 activation_key: None,
                 invert_y: false,
                 legacy_region: None,
