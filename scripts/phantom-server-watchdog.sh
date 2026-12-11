@@ -28,7 +28,16 @@ start_server() {
   sleep 2
 }
 
+# Re-adding a forward replaces the tunnel and drops whatever connection the
+# daemon already established, so only add it when it is actually missing.
+forward_present() {
+  adb_cmd forward --list 2>/dev/null | grep -q "tcp:${PORT}[[:space:]]"
+}
+
 ensure_forward() {
+  if forward_present; then
+    return 0
+  fi
   adb_cmd forward "tcp:${PORT}" "tcp:${CONTAINER_PORT}" >/dev/null 2>&1
 }
 
