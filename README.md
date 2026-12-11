@@ -83,7 +83,7 @@ server_class = "com.phantom.server.PhantomServer"
 ```
 crates/phantom-droidloom-core      container backends + simplified schema
 crates/phantom-droidloom-cli       doctor / quickstart / export / check / calibrate
-crates/phantom-droidloom-editor   the overlay editor
+qt/                               the Qt 6 overlay editor
 ```
 
 ## Credits and licence
@@ -93,6 +93,25 @@ crates/phantom-droidloom-editor   the overlay editor
 * The editing model follows the interaction pattern of
   [key2touch](https://github.com/shorin-kiwata/key2touch) (GPL-3.0). Only the
   interaction design was taken; no key2touch code was copied.
+
+## The editor
+
+`phantom-droidloom-editor` is a Qt 6 overlay, not GTK. KDE Plasma draws its
+own window shadows and decorations through GTK, and a translucent GTK window
+fights the compositor; a Qt window with `WA_TranslucentBackground` is what
+Plasma expects. The overlay is frameless and transparent, so the running game
+shows through and the controls draw on top of it.
+
+The interface is bilingual. Press the language button in the tool bar, or set
+`PHANTOM_LANG=zh` / `PHANTOM_LANG=en`.
+
+The interaction is the one key2touch users know:
+
+- click the canvas to place a control, and it starts binding immediately
+- press a physical key to bind it; a key drives at most one control
+- drag a control to move it, scroll to resize it
+- press Esc to leave a pending binding; a half-built control is rolled back
+- one panel on the right appears only when a control is selected
 
 ## Known droidloom constraints
 

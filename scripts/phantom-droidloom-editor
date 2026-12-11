@@ -1,19 +1,28 @@
 #!/usr/bin/env bash
-# Launch the phantom-droidloom overlay editor.
+# Launch the phantom-droidloom overlay editor (Qt 6).
 #
 # Usage:
 #   phantom-droidloom-editor [--profile NAME] [--screenshot PATH] [--screen WxH]
 #
-# Without --screenshot the overlay is transparent, so the running game shows
-# through. Pass a screenshot when the game is on another display or you want a
-# still reference.
+# The overlay is transparent by default so the running game shows through.
+# Pass --screenshot when the game is on another display or you want a still
+# reference. The interface is bilingual: press the language button in the tool
+# bar, or set PHANTOM_LANG=zh|en.
 set -euo pipefail
 
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-EDITOR="${HERE}/../gtk/phantom_droidloom_editor.py"
-if [ ! -f "${EDITOR}" ]; then
-  # Installed layout: the script sits next to the launcher.
-  EDITOR="${HERE}/phantom_droidloom_editor.py"
-fi
+SHARE="${XDG_DATA_HOME:-$HOME/.local/share}/phantom-droidloom"
 
-exec python3 "${EDITOR}" "$@"
+for candidate in \
+  "${SHARE}/phantom_droidloom_editor.py" \
+  "${HERE}/../qt/phantom_droidloom_editor.py" \
+  "${HERE}/phantom_droidloom_editor.py"
+do
+  if [ -f "${candidate}" ]; then
+    exec python3 "${candidate}" "$@"
+  fi
+done
+
+echo "phantom-droidloom-editor: cannot find phantom_droidloom_editor.py" >&2
+echo "looked in ${SHARE} and next to ${HERE}" >&2
+exit 1

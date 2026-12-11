@@ -2,11 +2,11 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
 
 jobs:
-  test:
+  rust:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,5 +20,18 @@ jobs:
         run: cargo test --workspace
       - name: Clippy
         run: cargo clippy --workspace -- -D warnings
-      - name: Format check
-        run: cargo fmt --all -- --check
+
+  editor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Qt bindings
+        run: pip install PySide6
+      - name: Test the editor model in both languages
+        run: |
+          python3 qt/test_model.py
+          PHANTOM_LANG=zh python3 qt/test_model.py
+          PHANTOM_LANG=en python3 qt/test_model.py

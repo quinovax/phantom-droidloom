@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/phantom-droidloom-core", "crates/phantom-droidloom-cli", "crates/phantom-droidloom-editor"]
+members = ["crates/phantom-droidloom-core", "crates/phantom-droidloom-cli"]
 resolver = "2"
 
 [workspace.package]

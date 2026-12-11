@@ -23,7 +23,8 @@ mkdir -p ${BIN_DIR} ${DATA_DIR} ${CONFIG_DIR} ${UNIT_DIR}
 echo '== binaries =='
 install -m755 ${ROOT}/target/release/phantom-droidloom ${BIN_DIR}/
 install -m755 ${ROOT}/target/release/phantom-droidloom-cli ${BIN_DIR}/
-install -m755 ${ROOT}/target/release/phantom-droidloom-editor ${BIN_DIR}/
+install -m755 ${ROOT}/scripts/phantom-droidloom-editor ${BIN_DIR}/
+install -m644 ${ROOT}/qt/phantom_droidloom_editor.py ${DATA_DIR}/
 echo "  ${BIN_DIR}/phantom-droidloom"
 echo "  ${BIN_DIR}/phantom-droidloom-cli"
 echo "  ${BIN_DIR}/phantom-droidloom-editor"
