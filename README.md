@@ -105,13 +105,25 @@ shows through and the controls draw on top of it.
 The interface is bilingual. Press the language button in the tool bar, or set
 `PHANTOM_LANG=zh` / `PHANTOM_LANG=en`.
 
-The interaction is the one key2touch users know:
+It is two windows, like key2touch:
+
+- **the main window** picks the profile (new / duplicate / rename / delete),
+  shows how many controls the profile has, switches mapping on and off,
+  toggles capture, and shows the display it applies to
+- **the overlay editor** is where you place and bind controls
+- **a tray icon** keeps mapping running when you close the main window; quit
+  from its menu
+
+The editor interaction is the one key2touch users know:
 
 - click the canvas to place a control, and it starts binding immediately
-- press a physical key to bind it; a key drives at most one control
-- drag a control to move it, scroll to resize it
+- click an existing control to rebind it; drag it to move it, following the
+  pointer from where you grabbed it
+- scroll over a control to resize it, proportionally
+- right click a control to delete it
 - press Esc to leave a pending binding; a half-built control is rolled back
-- one panel on the right appears only when a control is selected
+- one panel on the right appears only when a control is selected, and moves
+  to the side away from the control
 
 ## Known droidloom constraints
 
