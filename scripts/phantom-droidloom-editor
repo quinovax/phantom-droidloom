@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Launch the phantom-droidloom overlay editor.
+#
+# Usage:
+#   phantom-droidloom-editor [--profile NAME] [--screenshot PATH] [--screen WxH]
+#
+# Without --screenshot the overlay is transparent, so the running game shows
+# through. Pass a screenshot when the game is on another display or you want a
+# still reference.
+set -euo pipefail
+
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+EDITOR="${HERE}/../gtk/phantom_droidloom_editor.py"
+if [ ! -f "${EDITOR}" ]; then
+  # Installed layout: the script sits next to the launcher.
+  EDITOR="${HERE}/phantom_droidloom_editor.py"
+fi
+
+exec python3 "${EDITOR}" "$@"
